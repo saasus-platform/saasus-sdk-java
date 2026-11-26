@@ -3,32 +3,10 @@
 # 生成に失敗したまま後続のコピーやビルドに進ませないため、失敗時は即終了する。
 set -eu
 
-# バージョン引数がある場合のみ pom.xml を更新
-if [ $# -ge 1 ]; then
-  RAW_VERSION=$1
-  CLEAN_VERSION=${RAW_VERSION#v}
-  echo "Target SDK version: ${CLEAN_VERSION}"
-
-  # sh 互換のバージョン形式チェック（例: 1.2.3, 1.2.3rc1, 1.2.3-beta.1）
-  if echo "$CLEAN_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([a-zA-Z0-9.-]*)?$'; then
-    echo "Updating pom.xml version to ${CLEAN_VERSION}"
-
-    awk -v v="$CLEAN_VERSION" '
-      BEGIN { replaced = 0 }
-      /<version>.*<\/version>/ && replaced == 0 {
-        sub(/<version>.*<\/version>/, "<version>" v "</version>")
-        replaced = 1
-      }
-      { print }
-    ' pom.xml > pom.tmp && mv pom.tmp pom.xml
-
-    echo "Updated pom.xml version to ${CLEAN_VERSION}"
-  else
-    echo "Invalid version format: ${CLEAN_VERSION}. Skipping version update."
-  fi
-else
-  echo "No version argument provided, skipping version update"
+if [ "$#" -ge 1 ]; then
+  sh ./update-version.sh "$1" || exit 1
 fi
+sdk_version=$(cat VERSION)
 
 # 生成するモジュール名の配列
 MODULES="auth pricing billing awsmarketplace integration apilog communication"
@@ -96,7 +74,7 @@ do
     --template-dir /local/templates/openapi-generator/java-v7-2-0 \
     --additional-properties=modelPackage=saasus.sdk.${module}.models,apiPackage=saasus.sdk.${module}.api \
     -o /local/generated/${module} \
-    --additional-properties useOneOfDiscriminatorLookup=true,disallowAdditionalPropertiesIfNotPresent=false,enumUnknownDefaultCase=true
+    --additional-properties "useOneOfDiscriminatorLookup=true,disallowAdditionalPropertiesIfNotPresent=false,enumUnknownDefaultCase=true,httpUserAgent=SaaSus-SDK-java/${sdk_version}"
 
 done
 
