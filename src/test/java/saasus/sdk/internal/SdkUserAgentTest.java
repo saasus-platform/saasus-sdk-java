@@ -20,14 +20,30 @@ class SdkUserAgentTest {
 
         assertFalse(SdkUserAgent.VALUE.endsWith("/unknown"));
         assertEquals("Example/1.0 " + SdkUserAgent.VALUE, request.build().header("User-Agent"));
-        assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo(SdkUserAgent.VALUE));
     }
 
     @Test
-    void generatedClientHasSdkDefault() {
+    void signedClientSendsSdkDefault() {
         Request.Builder request = new Request.Builder().url("http://example.test/");
-        new ApiClient().processHeaderParams(Collections.emptyMap(), request);
+        new AuthApiClient().processHeaderParams(Collections.emptyMap(), request);
 
         assertEquals(SdkUserAgent.VALUE, request.build().header("User-Agent"));
+    }
+
+    @Test
+    void appendsTheCurrentIdentifierOnce() {
+        assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo(null));
+        assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo(" "));
+        assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo(SdkUserAgent.VALUE));
+        assertEquals("Example/1.0 " + SdkUserAgent.VALUE,
+                SdkUserAgent.appendTo("Example/1.0 " + SdkUserAgent.VALUE));
+    }
+
+    @Test
+    void replacesIdentifiersForOtherVersions() {
+        // The generated client embeds the version from the last regeneration.
+        assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo("SaaSus-SDK-java/0.0.1"));
+        assertEquals("Example/1.0 " + SdkUserAgent.VALUE,
+                SdkUserAgent.appendTo("SaaSus-SDK-java/0.0.1 Example/1.0 SaaSus-SDK-java/0.0.2"));
     }
 }
