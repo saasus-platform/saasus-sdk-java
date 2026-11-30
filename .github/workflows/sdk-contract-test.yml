@@ -71,6 +71,10 @@ jobs:
       - name: (A) Build candidate SDK
         run: mvn -B -ntp -DskipTests test-compile
 
+      # Unit tests that need no mock server, such as the User-Agent helper.
+      - name: Unit tests
+        run: mvn -B -ntp test -Dtest=saasus.sdk.internal.**
+
       # Static mode: responses come from the spec's examples, which is how the
       # API spec makes oneOf responses resolvable (saasus-api#2650); dynamic
       # mode would ignore them.
