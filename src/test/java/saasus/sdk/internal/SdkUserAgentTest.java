@@ -16,18 +16,26 @@ class SdkUserAgentTest {
         ApiClient apiClient = new AuthApiClient();
         apiClient.setUserAgent("Default/1.0");
         Request.Builder request = new Request.Builder().url("http://example.test/");
-        apiClient.processHeaderParams(Collections.singletonMap("user-agent", "Example/1.0"), request);
+        String userAgent = "Example/1.0 (mentions SaaSus-SDK-java/0.0.1)";
+        apiClient.processHeaderParams(Collections.singletonMap("user-agent", userAgent), request);
 
         assertFalse(SdkUserAgent.VALUE.endsWith("/unknown"));
-        assertEquals("Example/1.0 " + SdkUserAgent.VALUE, request.build().header("User-Agent"));
+        assertEquals(userAgent + " " + SdkUserAgent.VALUE, request.build().header("User-Agent"));
     }
 
     @Test
-    void signedClientSendsSdkDefault() {
+    void onlySignedClientAddsTheSdkIdentifier() {
+        Request.Builder generatedRequest = new Request.Builder().url("http://example.test/");
+        new ApiClient().processHeaderParams(Collections.emptyMap(), generatedRequest);
+        String generatedUserAgent = generatedRequest.build().header("User-Agent");
+
+        assertFalse(generatedUserAgent.contains("SaaSus-SDK-java/"));
+
         Request.Builder request = new Request.Builder().url("http://example.test/");
         new AuthApiClient().processHeaderParams(Collections.emptyMap(), request);
 
-        assertEquals(SdkUserAgent.VALUE, request.build().header("User-Agent"));
+        assertEquals(Collections.singletonList(generatedUserAgent + " " + SdkUserAgent.VALUE),
+                request.build().headers("User-Agent"));
     }
 
     @Test
@@ -41,9 +49,16 @@ class SdkUserAgentTest {
 
     @Test
     void replacesIdentifiersForOtherVersions() {
-        // The generated client embeds the version from the last regeneration.
         assertEquals(SdkUserAgent.VALUE, SdkUserAgent.appendTo("SaaSus-SDK-java/0.0.1"));
         assertEquals("Example/1.0 " + SdkUserAgent.VALUE,
                 SdkUserAgent.appendTo("SaaSus-SDK-java/0.0.1 Example/1.0 SaaSus-SDK-java/0.0.2"));
+    }
+
+    @Test
+    void preservesNestedCommentsAndEscapedParentheses() {
+        String comment = "(outer \\)  (inner SaaSus-SDK-java/0.0.1) \\( SaaSus-SDK-java/0.0.2)";
+        String input = "Example/1.0 SaaSus-SDK-java/0.0.3 " + comment + " " + SdkUserAgent.VALUE;
+
+        assertEquals("Example/1.0 " + comment + " " + SdkUserAgent.VALUE, SdkUserAgent.appendTo(input));
     }
 }

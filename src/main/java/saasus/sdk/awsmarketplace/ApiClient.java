@@ -141,7 +141,7 @@ public class ApiClient {
         json = new JSON();
 
         // Set default User-Agent.
-        setUserAgent("SaaSus-SDK-java/1.13.18");
+        setUserAgent("OpenAPI-Generator/1.0.0/java");
 
         authentications = new HashMap<String, Authentication>();
     }

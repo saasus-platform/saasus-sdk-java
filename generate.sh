@@ -6,7 +6,6 @@ set -eu
 if [ "$#" -ge 1 ]; then
   sh ./update-version.sh "$1" || exit 1
 fi
-sdk_version=$(cat VERSION)
 
 # 生成するモジュール名の配列
 MODULES="auth pricing billing awsmarketplace integration apilog communication"
@@ -74,7 +73,7 @@ do
     --template-dir /local/templates/openapi-generator/java-v7-2-0 \
     --additional-properties=modelPackage=saasus.sdk.${module}.models,apiPackage=saasus.sdk.${module}.api \
     -o /local/generated/${module} \
-    --additional-properties "useOneOfDiscriminatorLookup=true,disallowAdditionalPropertiesIfNotPresent=false,enumUnknownDefaultCase=true,httpUserAgent=SaaSus-SDK-java/${sdk_version}"
+    --additional-properties "useOneOfDiscriminatorLookup=true,disallowAdditionalPropertiesIfNotPresent=false,enumUnknownDefaultCase=true"
 
 done
 
