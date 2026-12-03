@@ -30,10 +30,11 @@ jobs:
       # pom.xml のバージョンを `-SNAPSHOT` に変更
       - name: Bump version to SNAPSHOT
         run: |
-          VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          sh update-version.sh --check
+          VERSION=$(cat VERSION)
           SNAPSHOT_VERSION="${VERSION%-SNAPSHOT}-SNAPSHOT"
           echo "Set version to $SNAPSHOT_VERSION"
-          mvn versions:set -DnewVersion=$SNAPSHOT_VERSION -DgenerateBackupPoms=false
+          sh update-version.sh "$SNAPSHOT_VERSION"
 
       # Sonatype Snapshots リポジトリに SNAPSHOT をデプロイ
       # コントラクトテストは Prism 前提のため、リリース経路では実行しない。
