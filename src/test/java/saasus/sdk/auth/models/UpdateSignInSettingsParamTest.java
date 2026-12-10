@@ -24,6 +24,7 @@ import saasus.sdk.auth.models.AccountVerification;
 import saasus.sdk.auth.models.DeviceConfiguration;
 import saasus.sdk.auth.models.MfaConfiguration;
 import saasus.sdk.auth.models.PasswordPolicy;
+import saasus.sdk.auth.models.PkceSettings;
 import saasus.sdk.auth.models.RecaptchaProps;
 import saasus.sdk.auth.models.RefreshTokenValidity;
 import saasus.sdk.auth.models.SelfRegist;
@@ -42,6 +43,14 @@ public class UpdateSignInSettingsParamTest {
     @Test
     public void testUpdateSignInSettingsParam() {
         // TODO: test UpdateSignInSettingsParam
+    }
+
+    /**
+     * Test the property 'pkceSettings'
+     */
+    @Test
+    public void pkceSettingsTest() {
+        // TODO: test pkceSettings
     }
 
     /**

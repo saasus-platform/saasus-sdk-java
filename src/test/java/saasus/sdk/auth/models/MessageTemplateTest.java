@@ -53,4 +53,12 @@ public class MessageTemplateTest {
         // TODO: test message
     }
 
+    /**
+     * Test the property 'htmlMessage'
+     */
+    @Test
+    public void htmlMessageTest() {
+        // TODO: test htmlMessage
+    }
+
 }

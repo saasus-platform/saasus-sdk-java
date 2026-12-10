@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import saasus.sdk.pricing.models.MeteringUnitLimit;
 import saasus.sdk.pricing.models.PricingMenu;
 
 import com.google.gson.Gson;
@@ -52,7 +53,7 @@ import saasus.sdk.pricing.JSON;
 /**
  * PricingPlan
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:28.436166691Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:16.314507855Z[Etc/UTC]")
 public class PricingPlan {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -69,6 +70,10 @@ public class PricingPlan {
   public static final String SERIALIZED_NAME_USED = "used";
   @SerializedName(SERIALIZED_NAME_USED)
   private Boolean used;
+
+  public static final String SERIALIZED_NAME_METERING_UNIT_LIMITS = "metering_unit_limits";
+  @SerializedName(SERIALIZED_NAME_METERING_UNIT_LIMITS)
+  private List<MeteringUnitLimit> meteringUnitLimits = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_PRICING_MENUS = "pricing_menus";
   @SerializedName(SERIALIZED_NAME_PRICING_MENUS)
@@ -154,6 +159,33 @@ public class PricingPlan {
 
   public void setUsed(Boolean used) {
     this.used = used;
+  }
+
+
+  public PricingPlan meteringUnitLimits(List<MeteringUnitLimit> meteringUnitLimits) {
+    this.meteringUnitLimits = meteringUnitLimits;
+    return this;
+  }
+
+  public PricingPlan addMeteringUnitLimitsItem(MeteringUnitLimit meteringUnitLimitsItem) {
+    if (this.meteringUnitLimits == null) {
+      this.meteringUnitLimits = new ArrayList<>();
+    }
+    this.meteringUnitLimits.add(meteringUnitLimitsItem);
+    return this;
+  }
+
+   /**
+   * Configured usage limits. The list is empty when no limits are configured.
+   * @return meteringUnitLimits
+  **/
+  @javax.annotation.Nonnull
+  public List<MeteringUnitLimit> getMeteringUnitLimits() {
+    return meteringUnitLimits;
+  }
+
+  public void setMeteringUnitLimits(List<MeteringUnitLimit> meteringUnitLimits) {
+    this.meteringUnitLimits = meteringUnitLimits;
   }
 
 
@@ -261,6 +293,7 @@ public class PricingPlan {
         Objects.equals(this.displayName, pricingPlan.displayName) &&
         Objects.equals(this.description, pricingPlan.description) &&
         Objects.equals(this.used, pricingPlan.used) &&
+        Objects.equals(this.meteringUnitLimits, pricingPlan.meteringUnitLimits) &&
         Objects.equals(this.pricingMenus, pricingPlan.pricingMenus) &&
         Objects.equals(this.id, pricingPlan.id)&&
         Objects.equals(this.additionalProperties, pricingPlan.additionalProperties);
@@ -268,7 +301,7 @@ public class PricingPlan {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, displayName, description, used, pricingMenus, id, additionalProperties);
+    return Objects.hash(name, displayName, description, used, meteringUnitLimits, pricingMenus, id, additionalProperties);
   }
 
   @Override
@@ -279,6 +312,7 @@ public class PricingPlan {
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    used: ").append(toIndentedString(used)).append("\n");
+    sb.append("    meteringUnitLimits: ").append(toIndentedString(meteringUnitLimits)).append("\n");
     sb.append("    pricingMenus: ").append(toIndentedString(pricingMenus)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
@@ -308,6 +342,7 @@ public class PricingPlan {
     openapiFields.add("display_name");
     openapiFields.add("description");
     openapiFields.add("used");
+    openapiFields.add("metering_unit_limits");
     openapiFields.add("pricing_menus");
     openapiFields.add("id");
 
@@ -317,6 +352,7 @@ public class PricingPlan {
     openapiRequiredFields.add("display_name");
     openapiRequiredFields.add("description");
     openapiRequiredFields.add("used");
+    openapiRequiredFields.add("metering_unit_limits");
     openapiRequiredFields.add("pricing_menus");
     openapiRequiredFields.add("id");
   }
@@ -350,6 +386,16 @@ public class PricingPlan {
       if (!jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
       }
+      // ensure the json data is an array
+      if (!jsonObj.get("metering_unit_limits").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `metering_unit_limits` to be an array in the JSON string but got `%s`", jsonObj.get("metering_unit_limits").toString()));
+      }
+
+      JsonArray jsonArraymeteringUnitLimits = jsonObj.getAsJsonArray("metering_unit_limits");
+      // validate the required field `metering_unit_limits` (array)
+      for (int i = 0; i < jsonArraymeteringUnitLimits.size(); i++) {
+        MeteringUnitLimit.validateJsonElement(jsonArraymeteringUnitLimits.get(i));
+      };
       // ensure the json data is an array
       if (!jsonObj.get("pricing_menus").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `pricing_menus` to be an array in the JSON string but got `%s`", jsonObj.get("pricing_menus").toString()));

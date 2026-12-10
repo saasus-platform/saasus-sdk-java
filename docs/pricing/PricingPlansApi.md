@@ -81,6 +81,7 @@ public class Example {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **201** | Created |  -  |
+| **400** | Invalid request |  -  |
 | **500** | Internal Server Error |  -  |
 
 <a id="deleteAllPlansAndMenusAndUnitsAndMetersAndTaxRates"></a>
@@ -539,6 +540,7 @@ null (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
+| **400** | Invalid request |  -  |
 | **500** | Internal Server Error |  -  |
 
 <a id="updatePricingPlansUsed"></a>

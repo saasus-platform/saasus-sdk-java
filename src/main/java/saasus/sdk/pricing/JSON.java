@@ -133,6 +133,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitDateCount.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitDateCounts.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitDatePeriodCounts.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitLimit.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitMonthCount.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitMonthCounts.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new saasus.sdk.pricing.models.MeteringUnitProps.CustomTypeAdapterFactory());
