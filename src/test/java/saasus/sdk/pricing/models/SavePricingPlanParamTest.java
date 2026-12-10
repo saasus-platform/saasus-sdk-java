@@ -22,6 +22,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import saasus.sdk.pricing.models.MeteringUnitLimit;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
@@ -69,6 +70,14 @@ public class SavePricingPlanParamTest {
     @Test
     public void menuIdsTest() {
         // TODO: test menuIds
+    }
+
+    /**
+     * Test the property 'meteringUnitLimits'
+     */
+    @Test
+    public void meteringUnitLimitsTest() {
+        // TODO: test meteringUnitLimits
     }
 
 }

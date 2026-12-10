@@ -49,7 +49,7 @@ import saasus.sdk.awsmarketplace.JSON;
 /**
  * VerifyRegistrationTokenParam
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:33.538999492Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:23.763782589Z[Etc/UTC]")
 public class VerifyRegistrationTokenParam {
   public static final String SERIALIZED_NAME_REGISTRATION_TOKEN = "registration_token";
   @SerializedName(SERIALIZED_NAME_REGISTRATION_TOKEN)

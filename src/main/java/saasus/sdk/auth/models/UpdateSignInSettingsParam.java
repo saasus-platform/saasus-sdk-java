@@ -25,6 +25,7 @@ import saasus.sdk.auth.models.AccountVerification;
 import saasus.sdk.auth.models.DeviceConfiguration;
 import saasus.sdk.auth.models.MfaConfiguration;
 import saasus.sdk.auth.models.PasswordPolicy;
+import saasus.sdk.auth.models.PkceSettings;
 import saasus.sdk.auth.models.RecaptchaProps;
 import saasus.sdk.auth.models.RefreshTokenValidity;
 import saasus.sdk.auth.models.SelfRegist;
@@ -56,8 +57,12 @@ import saasus.sdk.auth.JSON;
 /**
  * Set both value and unit in refresh_token_validity when updating the refresh token validity period.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:24.352879770Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:09.817077751Z[Etc/UTC]")
 public class UpdateSignInSettingsParam {
+  public static final String SERIALIZED_NAME_PKCE_SETTINGS = "pkce_settings";
+  @SerializedName(SERIALIZED_NAME_PKCE_SETTINGS)
+  private PkceSettings pkceSettings;
+
   public static final String SERIALIZED_NAME_PASSWORD_POLICY = "password_policy";
   @SerializedName(SERIALIZED_NAME_PASSWORD_POLICY)
   private PasswordPolicy passwordPolicy;
@@ -88,6 +93,25 @@ public class UpdateSignInSettingsParam {
 
   public UpdateSignInSettingsParam() {
   }
+
+  public UpdateSignInSettingsParam pkceSettings(PkceSettings pkceSettings) {
+    this.pkceSettings = pkceSettings;
+    return this;
+  }
+
+   /**
+   * Get pkceSettings
+   * @return pkceSettings
+  **/
+  @javax.annotation.Nullable
+  public PkceSettings getPkceSettings() {
+    return pkceSettings;
+  }
+
+  public void setPkceSettings(PkceSettings pkceSettings) {
+    this.pkceSettings = pkceSettings;
+  }
+
 
   public UpdateSignInSettingsParam passwordPolicy(PasswordPolicy passwordPolicy) {
     this.passwordPolicy = passwordPolicy;
@@ -276,7 +300,8 @@ public class UpdateSignInSettingsParam {
       return false;
     }
     UpdateSignInSettingsParam updateSignInSettingsParam = (UpdateSignInSettingsParam) o;
-    return Objects.equals(this.passwordPolicy, updateSignInSettingsParam.passwordPolicy) &&
+    return Objects.equals(this.pkceSettings, updateSignInSettingsParam.pkceSettings) &&
+        Objects.equals(this.passwordPolicy, updateSignInSettingsParam.passwordPolicy) &&
         Objects.equals(this.deviceConfiguration, updateSignInSettingsParam.deviceConfiguration) &&
         Objects.equals(this.mfaConfiguration, updateSignInSettingsParam.mfaConfiguration) &&
         Objects.equals(this.recaptchaProps, updateSignInSettingsParam.recaptchaProps) &&
@@ -288,13 +313,14 @@ public class UpdateSignInSettingsParam {
 
   @Override
   public int hashCode() {
-    return Objects.hash(passwordPolicy, deviceConfiguration, mfaConfiguration, recaptchaProps, accountVerification, selfRegist, refreshTokenValidity, additionalProperties);
+    return Objects.hash(pkceSettings, passwordPolicy, deviceConfiguration, mfaConfiguration, recaptchaProps, accountVerification, selfRegist, refreshTokenValidity, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateSignInSettingsParam {\n");
+    sb.append("    pkceSettings: ").append(toIndentedString(pkceSettings)).append("\n");
     sb.append("    passwordPolicy: ").append(toIndentedString(passwordPolicy)).append("\n");
     sb.append("    deviceConfiguration: ").append(toIndentedString(deviceConfiguration)).append("\n");
     sb.append("    mfaConfiguration: ").append(toIndentedString(mfaConfiguration)).append("\n");
@@ -325,6 +351,7 @@ public class UpdateSignInSettingsParam {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("pkce_settings");
     openapiFields.add("password_policy");
     openapiFields.add("device_configuration");
     openapiFields.add("mfa_configuration");
@@ -350,6 +377,10 @@ public class UpdateSignInSettingsParam {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `pkce_settings`
+      if (jsonObj.get("pkce_settings") != null && !jsonObj.get("pkce_settings").isJsonNull()) {
+        PkceSettings.validateJsonElement(jsonObj.get("pkce_settings"));
+      }
       // validate the optional field `password_policy`
       if (jsonObj.get("password_policy") != null && !jsonObj.get("password_policy").isJsonNull()) {
         PasswordPolicy.validateJsonElement(jsonObj.get("password_policy"));

@@ -54,7 +54,7 @@ import saasus.sdk.pricing.JSON;
 /**
  * PricingTieredUsageUnitForSave
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:28.436166691Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:16.314507855Z[Etc/UTC]")
 public class PricingTieredUsageUnitForSave {
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -133,6 +133,7 @@ public class PricingTieredUsageUnitForSave {
   private List<PricingTier> tiers = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_UPPER_COUNT = "upper_count";
+  @Deprecated
   @SerializedName(SERIALIZED_NAME_UPPER_COUNT)
   private Integer upperCount;
 
@@ -269,6 +270,7 @@ public class PricingTieredUsageUnitForSave {
   }
 
 
+  @Deprecated
   public PricingTieredUsageUnitForSave upperCount(Integer upperCount) {
     this.upperCount = upperCount;
     return this;
@@ -277,12 +279,15 @@ public class PricingTieredUsageUnitForSave {
    /**
    * Upper limit
    * @return upperCount
+   * @deprecated
   **/
+  @Deprecated
   @javax.annotation.Nonnull
   public Integer getUpperCount() {
     return upperCount;
   }
 
+  @Deprecated
   public void setUpperCount(Integer upperCount) {
     this.upperCount = upperCount;
   }

@@ -25,6 +25,7 @@ import saasus.sdk.auth.models.DeviceConfiguration;
 import saasus.sdk.auth.models.IdentityProviderConfiguration;
 import saasus.sdk.auth.models.MfaConfiguration;
 import saasus.sdk.auth.models.PasswordPolicy;
+import saasus.sdk.auth.models.PkceSettings;
 import saasus.sdk.auth.models.RecaptchaProps;
 import saasus.sdk.auth.models.RefreshTokenValidity;
 import saasus.sdk.auth.models.SelfRegist;
@@ -43,6 +44,14 @@ public class SignInSettingsTest {
     @Test
     public void testSignInSettings() {
         // TODO: test SignInSettings
+    }
+
+    /**
+     * Test the property 'pkceSettings'
+     */
+    @Test
+    public void pkceSettingsTest() {
+        // TODO: test pkceSettings
     }
 
     /**

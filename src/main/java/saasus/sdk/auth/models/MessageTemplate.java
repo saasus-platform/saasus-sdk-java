@@ -49,7 +49,7 @@ import saasus.sdk.auth.JSON;
 /**
  * MessageTemplate
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:24.352879770Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:09.817077751Z[Etc/UTC]")
 public class MessageTemplate {
   public static final String SERIALIZED_NAME_SUBJECT = "subject";
   @SerializedName(SERIALIZED_NAME_SUBJECT)
@@ -58,6 +58,10 @@ public class MessageTemplate {
   public static final String SERIALIZED_NAME_MESSAGE = "message";
   @SerializedName(SERIALIZED_NAME_MESSAGE)
   private String message;
+
+  public static final String SERIALIZED_NAME_HTML_MESSAGE = "html_message";
+  @SerializedName(SERIALIZED_NAME_HTML_MESSAGE)
+  private String htmlMessage;
 
   public MessageTemplate() {
   }
@@ -97,6 +101,25 @@ public class MessageTemplate {
 
   public void setMessage(String message) {
     this.message = message;
+  }
+
+
+  public MessageTemplate htmlMessage(String htmlMessage) {
+    this.htmlMessage = htmlMessage;
+    return this;
+  }
+
+   /**
+   * HTML message Only available for the user invitation email (invite_tenant_user). If set, the email is sent with both the message and the HTML message. The message is also required when the HTML message is set. 
+   * @return htmlMessage
+  **/
+  @javax.annotation.Nullable
+  public String getHtmlMessage() {
+    return htmlMessage;
+  }
+
+  public void setHtmlMessage(String htmlMessage) {
+    this.htmlMessage = htmlMessage;
   }
 
   /**
@@ -155,13 +178,14 @@ public class MessageTemplate {
     }
     MessageTemplate messageTemplate = (MessageTemplate) o;
     return Objects.equals(this.subject, messageTemplate.subject) &&
-        Objects.equals(this.message, messageTemplate.message)&&
+        Objects.equals(this.message, messageTemplate.message) &&
+        Objects.equals(this.htmlMessage, messageTemplate.htmlMessage)&&
         Objects.equals(this.additionalProperties, messageTemplate.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(subject, message, additionalProperties);
+    return Objects.hash(subject, message, htmlMessage, additionalProperties);
   }
 
   @Override
@@ -170,6 +194,7 @@ public class MessageTemplate {
     sb.append("class MessageTemplate {\n");
     sb.append("    subject: ").append(toIndentedString(subject)).append("\n");
     sb.append("    message: ").append(toIndentedString(message)).append("\n");
+    sb.append("    htmlMessage: ").append(toIndentedString(htmlMessage)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -195,6 +220,7 @@ public class MessageTemplate {
     openapiFields = new HashSet<String>();
     openapiFields.add("subject");
     openapiFields.add("message");
+    openapiFields.add("html_message");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -227,6 +253,9 @@ public class MessageTemplate {
       }
       if (!jsonObj.get("message").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("message").toString()));
+      }
+      if ((jsonObj.get("html_message") != null && !jsonObj.get("html_message").isJsonNull()) && !jsonObj.get("html_message").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `html_message` to be a primitive type in the JSON string but got `%s`", jsonObj.get("html_message").toString()));
       }
   }
 
