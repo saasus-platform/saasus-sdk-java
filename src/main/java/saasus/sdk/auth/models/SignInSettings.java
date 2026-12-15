@@ -26,6 +26,7 @@ import saasus.sdk.auth.models.DeviceConfiguration;
 import saasus.sdk.auth.models.IdentityProviderConfiguration;
 import saasus.sdk.auth.models.MfaConfiguration;
 import saasus.sdk.auth.models.PasswordPolicy;
+import saasus.sdk.auth.models.PkceSettings;
 import saasus.sdk.auth.models.RecaptchaProps;
 import saasus.sdk.auth.models.RefreshTokenValidity;
 import saasus.sdk.auth.models.SelfRegist;
@@ -57,8 +58,12 @@ import saasus.sdk.auth.JSON;
 /**
  * SignInSettings
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-11-11T13:46:24.352879770Z[Etc/UTC]")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-10T17:24:09.817077751Z[Etc/UTC]")
 public class SignInSettings {
+  public static final String SERIALIZED_NAME_PKCE_SETTINGS = "pkce_settings";
+  @SerializedName(SERIALIZED_NAME_PKCE_SETTINGS)
+  private PkceSettings pkceSettings;
+
   public static final String SERIALIZED_NAME_PASSWORD_POLICY = "password_policy";
   @SerializedName(SERIALIZED_NAME_PASSWORD_POLICY)
   private PasswordPolicy passwordPolicy;
@@ -93,6 +98,25 @@ public class SignInSettings {
 
   public SignInSettings() {
   }
+
+  public SignInSettings pkceSettings(PkceSettings pkceSettings) {
+    this.pkceSettings = pkceSettings;
+    return this;
+  }
+
+   /**
+   * Get pkceSettings
+   * @return pkceSettings
+  **/
+  @javax.annotation.Nonnull
+  public PkceSettings getPkceSettings() {
+    return pkceSettings;
+  }
+
+  public void setPkceSettings(PkceSettings pkceSettings) {
+    this.pkceSettings = pkceSettings;
+  }
+
 
   public SignInSettings passwordPolicy(PasswordPolicy passwordPolicy) {
     this.passwordPolicy = passwordPolicy;
@@ -300,7 +324,8 @@ public class SignInSettings {
       return false;
     }
     SignInSettings signInSettings = (SignInSettings) o;
-    return Objects.equals(this.passwordPolicy, signInSettings.passwordPolicy) &&
+    return Objects.equals(this.pkceSettings, signInSettings.pkceSettings) &&
+        Objects.equals(this.passwordPolicy, signInSettings.passwordPolicy) &&
         Objects.equals(this.deviceConfiguration, signInSettings.deviceConfiguration) &&
         Objects.equals(this.mfaConfiguration, signInSettings.mfaConfiguration) &&
         Objects.equals(this.recaptchaProps, signInSettings.recaptchaProps) &&
@@ -313,13 +338,14 @@ public class SignInSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(passwordPolicy, deviceConfiguration, mfaConfiguration, recaptchaProps, accountVerification, selfRegist, identityProviderConfiguration, refreshTokenValidity, additionalProperties);
+    return Objects.hash(pkceSettings, passwordPolicy, deviceConfiguration, mfaConfiguration, recaptchaProps, accountVerification, selfRegist, identityProviderConfiguration, refreshTokenValidity, additionalProperties);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SignInSettings {\n");
+    sb.append("    pkceSettings: ").append(toIndentedString(pkceSettings)).append("\n");
     sb.append("    passwordPolicy: ").append(toIndentedString(passwordPolicy)).append("\n");
     sb.append("    deviceConfiguration: ").append(toIndentedString(deviceConfiguration)).append("\n");
     sb.append("    mfaConfiguration: ").append(toIndentedString(mfaConfiguration)).append("\n");
@@ -351,6 +377,7 @@ public class SignInSettings {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
+    openapiFields.add("pkce_settings");
     openapiFields.add("password_policy");
     openapiFields.add("device_configuration");
     openapiFields.add("mfa_configuration");
@@ -362,6 +389,7 @@ public class SignInSettings {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("pkce_settings");
     openapiRequiredFields.add("password_policy");
     openapiRequiredFields.add("device_configuration");
     openapiRequiredFields.add("mfa_configuration");
@@ -392,6 +420,8 @@ public class SignInSettings {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `pkce_settings`
+      PkceSettings.validateJsonElement(jsonObj.get("pkce_settings"));
       // validate the required field `password_policy`
       PasswordPolicy.validateJsonElement(jsonObj.get("password_policy"));
       // validate the required field `device_configuration`
