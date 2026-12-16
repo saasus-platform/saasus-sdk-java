@@ -6,14 +6,29 @@ import saasus.sdk.auth.ApiResponse;
 import okhttp3.Call;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
+import saasus.sdk.internal.SdkUserAgent;
 
 import java.lang.reflect.Type;
+import java.util.Map;
 
 public class AuthApiClient extends ApiClient {
     
     private String referer;
     private String xSaasusReferer;
     private String xSaaSusTraceId;
+
+    @Override
+    public ApiClient addDefaultHeader(String key, String value) {
+        if (SdkUserAgent.HEADER.equalsIgnoreCase(key)) {
+            return super.addDefaultHeader(SdkUserAgent.HEADER, SdkUserAgent.appendTo(value));
+        }
+        return super.addDefaultHeader(key, value);
+    }
+
+    @Override
+    public void processHeaderParams(Map<String, String> headers, Request.Builder request) {
+        super.processHeaderParams(SdkUserAgent.normalizeRequestHeaders(headers), request);
+    }
 
     @Override
     public <T> ApiResponse<T> execute(Call call, Type returnType) throws ApiException {        
