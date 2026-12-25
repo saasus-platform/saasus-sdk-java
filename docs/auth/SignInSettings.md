@@ -7,6 +7,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
+|**pkceSettings** | [**PkceSettings**](PkceSettings.md) |  |  |
 |**passwordPolicy** | [**PasswordPolicy**](PasswordPolicy.md) |  |  |
 |**deviceConfiguration** | [**DeviceConfiguration**](DeviceConfiguration.md) |  |  |
 |**mfaConfiguration** | [**MfaConfiguration**](MfaConfiguration.md) |  |  |

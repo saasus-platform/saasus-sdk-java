@@ -3,7 +3,7 @@
 package saasus.sdk.internal;
 
 final class SdkVersion {
-    static final String VERSION = "1.13.18";
+    static final String VERSION = "1.13.22";
 
     private SdkVersion() {}
 }
